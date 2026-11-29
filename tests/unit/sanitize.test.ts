@@ -3,7 +3,7 @@ import { cleanText, cleanWord, containsProfanity, maskProfanity } from '../../sr
 
 describe('cleanText', () => {
   it('strips control, zero-width and bidi override characters', () => {
-    expect(cleanText('he‮ll​o\u0007', 50)).toBe('hello');
+    expect(cleanText('he\u202Ell\u200Bo\u0007', 50)).toBe('hello');
   });
   it('collapses whitespace and trims', () => {
     expect(cleanText('  a \n\t b  ', 50)).toBe('a b');
