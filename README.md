@@ -77,7 +77,7 @@ Both modes share the same validation, rate limiting and UI. Only the transport c
 2. Apply `supabase/migrations/0001_init.sql` (`supabase db push`). This creates the `events` table with owner-only RLS and the Realtime Authorization policies.
 3. In Realtime settings, **disable public channel access** so only private, policy-checked channels work.
 4. Create a Vercel project from this repo. Set `VITE_TRANSPORT`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable key only) and `VITE_PUBLIC_URL` (for example `https://pulse.rydetechglobal.com/`).
-5. Add repository secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `SUPABASE_DB_URL` and protect the `production` environment with required reviewers. Merges to `main` then deploy automatically after CI.
+5. Add the repository secret `SUPABASE_DB_URL` and protect the `production` environment with required reviewers. The Vercel Git integration deploys every merge to `main`; migrations run after CI passes.
 6. Presenter sign-in (email magic link or SSO) is the next feature to add before production. In the current build presenter decks live in the presenter's browser.
 
 The Supabase transport is written against supabase-js v2 Realtime Authorization but has **not yet been run against a live project**. Run the E2E suite against a staging project before the first real event.
@@ -117,7 +117,8 @@ Known gaps: two moderate advisories in dev-only tooling (Vitest mocker, a typesc
 
 - `ci.yml`: hidden-Unicode check, ESLint, typecheck, Vitest, build, Playwright E2E, `npm audit`, SBOM, gitleaks.
 - `codeql.yml`: weekly and per-PR static analysis.
-- `deploy.yml`: after CI passes on `main`, applies DB migrations then deploys to Vercel, both behind a protected `production` environment.
+- `deploy.yml`: after CI passes on `main`, applies DB migrations behind the protected `production` environment (skipped with a notice until `SUPABASE_DB_URL` is set).
+- Vercel Git integration: preview deploy per PR, production deploy on `main`.
 
 ## Accessibility
 
