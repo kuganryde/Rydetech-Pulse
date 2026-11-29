@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-artifact
+playwright-report
+test-results
+.env
+.env.*
+!.env.example
+*.log
+.vercel
