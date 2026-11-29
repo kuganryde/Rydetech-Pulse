@@ -34,23 +34,24 @@ test('presenter publishes, participant joins by QR link and answers live', async
   // Word cloud
   await phone.getByPlaceholder('Type a word or short phrase').fill('Creativity');
   await phone.getByRole('button', { name: 'Send' }).click();
-  await expect(phone.getByRole('status').filter({ hasText: 'Sent!' })).toBeVisible();
+  await expect(phone.locator('.status-line', { hasText: 'Sent!' })).toBeVisible();
   await expect(presenter.getByLabel('1 responses')).toBeVisible();
 
   // Next: poll
   await presenter.getByRole('button', { name: 'Next' }).click();
   await expect(phone.getByRole('heading', { name: /Which Gen AI tool/ })).toBeVisible();
   await phone.getByRole('radio', { name: /Code copilots/ }).click();
-  await expect(phone.getByText('Vote received')).toBeVisible();
+  await expect(phone.locator('.status-line', { hasText: 'Vote received' })).toBeVisible();
   await expect(presenter.getByLabel('1 responses')).toBeVisible();
 
   // Next: quiz, answer stays hidden until reveal
   await presenter.getByRole('button', { name: 'Next' }).click();
   await expect(phone.getByRole('heading', { name: /neural network architecture/ })).toBeVisible();
   await phone.getByRole('radio', { name: /Transformer/ }).click();
-  await expect(phone.getByText('Answer locked in')).toBeVisible();
+  await expect(phone.locator('.status-line', { hasText: 'Answer locked in' })).toBeVisible();
   await presenter.getByRole('button', { name: 'Reveal answer' }).click();
-  await expect(phone.getByText('Correct! Nice work.')).toBeVisible();
+  // Scope to the visible status line: the same text is also mirrored into a screen-reader live region.
+  await expect(phone.locator('.status-line', { hasText: 'Correct! Nice work.' })).toBeVisible();
 });
 
 test('user-submitted text is rendered as text, never as HTML', async ({ context }) => {
