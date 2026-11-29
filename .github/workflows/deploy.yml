@@ -1,0 +1,45 @@
+name: Deploy
+
+# GitOps: the Vercel Git integration builds every PR (preview) and every push to
+# main (production) from the same commit CI checks, so there is one deploy path.
+# This workflow only applies database migrations, after CI passes on main, behind
+# the protected `production` environment (add required reviewers in repo settings).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-migrate-production
+  cancel-in-progress: false   # never interrupt a migration half-way
+
+jobs:
+  migrate:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Check database secret
+        id: gate
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::notice::SUPABASE_DB_URL is not set; skipping migrations (app runs in demo mode)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v4
+        with: { ref: '${{ github.event.workflow_run.head_sha }}', persist-credentials: false }
+      - if: steps.gate.outputs.run == 'true'
+        uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Apply database migrations
+        if: steps.gate.outputs.run == 'true'
+        run: supabase db push --db-url "$SUPABASE_DB_URL"

@@ -1,0 +1,38 @@
+{
+  "name": "rydetech-pulse",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Rydetech Pulse: live polls, quizzes, word clouds, rating meters and Q&A for classrooms and events. By RYDETECH GLOBAL ENTERPRISE.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:artifact": "vite build --mode artifact --outDir dist-artifact && node scripts/inline-artifact.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test --trace off",
+    "audit": "npm audit --audit-level=high --omit=dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
+    "qrcode-generator": "2.0.4",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.63.0",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.5",
+    "jsdom": "27.4.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.2",
+    "vite": "7.3.8",
+    "vitest": "4.0.18"
+  }
+}

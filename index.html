@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--
+      Strict CSP for the production build. No inline scripts, no eval, no
+      third-party script hosts. connect-src is widened at build time to the
+      Supabase project URL (see vite.config.ts). frame-ancestors and HSTS
+      are sent as HTTP headers (vercel.json), since meta CSP cannot set them.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' __CSP_CONNECT__; base-uri 'none'; form-action 'none'; object-src 'none'" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="description" content="Rydetech Pulse by RYDETECH GLOBAL ENTERPRISE: live polls, quizzes, word clouds, rating meters and Q&A." />
+    <meta name="theme-color" content="#0a1418" />
+    <title>Rydetech Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@500;600;700&display=swap" />
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <div id="app" tabindex="-1"></div>
+    <noscript>Rydetech Pulse needs JavaScript to run live sessions.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
