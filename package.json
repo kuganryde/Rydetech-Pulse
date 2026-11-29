@@ -19,7 +19,7 @@
     "audit": "npm audit --audit-level=high --omit=dev"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.119.0",
+    "@supabase/supabase-js": "2.119.2",
     "qrcode-generator": "2.0.4",
     "three": "0.187.0",
     "zod": "4.6.7"
