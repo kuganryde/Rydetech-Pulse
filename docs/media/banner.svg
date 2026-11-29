@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 360" width="1280" height="360" role="img" aria-labelledby="t d">
+  <title id="t">RYDETECH GLOBAL · Pulse</title>
+  <desc id="d">Animated banner: live audience interaction with polls, quizzes, word clouds, rating meters and Q&amp;A.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="115%" r="80%">
+      <stop offset="0" stop-color="#ff7a45" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ff7a45" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a45"/><stop offset="1" stop-color="#ffc94d"/>
+    </linearGradient>
+    <style>
+      .word { font: 800 64px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #e8f1f2; letter-spacing: -1px; }
+      .sub  { font: 600 15px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #8fa9b0; letter-spacing: 4px; }
+      .tag  { font: 500 20px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #c9d9dc; }
+      .chip { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #0a1418; letter-spacing: 1px; }
+      .arc  { fill: none; stroke-width: 6; stroke-linecap: round; transform-origin: 120px 180px; animation: pulse 2.4s ease-in-out infinite; }
+      .a2   { animation-delay: .35s; }
+      .b    { transform-box: fill-box; transform-origin: bottom; animation: grow 3.2s cubic-bezier(.2,.8,.2,1) infinite; }
+      .b2 { animation-delay: .15s } .b3 { animation-delay: .3s } .b4 { animation-delay: .45s } .b5 { animation-delay: .6s }
+      .needle { transform-origin: 1110px 290px; animation: swing 3.2s cubic-bezier(.3,1.6,.5,1) infinite; }
+      .dot { animation: rise 6s linear infinite; }
+      @keyframes pulse { 0%,100% { opacity: .35; transform: scale(.94) } 50% { opacity: 1; transform: scale(1) } }
+      @keyframes grow { 0% { transform: scaleY(.05) } 35%,85% { transform: scaleY(1) } 100% { transform: scaleY(.05) } }
+      @keyframes swing { 0% { transform: rotate(-80deg) } 40%,85% { transform: rotate(28deg) } 100% { transform: rotate(-80deg) } }
+      @keyframes rise { from { transform: translateY(0); opacity: 0 } 15% { opacity: .8 } to { transform: translateY(-260px); opacity: 0 } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+    </style>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="#0a1418"/>
+  <rect width="1280" height="360" rx="24" fill="url(#glow)"/>
+  <g fill="#4fe3c1">
+    <circle class="dot" cx="420" cy="350" r="2"/><circle class="dot" cx="610" cy="360" r="1.6" style="animation-delay:1.5s"/>
+    <circle class="dot" cx="760" cy="355" r="2.2" style="animation-delay:3s"/><circle class="dot" cx="560" cy="350" r="1.4" style="animation-delay:4.2s"/>
+    <circle class="dot" cx="980" cy="358" r="1.8" style="animation-delay:2.2s"/><circle class="dot" cx="300" cy="352" r="1.5" style="animation-delay:5s"/>
+  </g>
+
+  <!-- brand mark: signal arcs around a core -->
+  <rect x="60" y="120" width="120" height="120" rx="32" fill="#10222a" stroke="#24434f" stroke-width="2"/>
+  <path class="arc" stroke="#4fe3c1" d="M90 210a42 42 0 0 1 0-60"/>
+  <path class="arc" stroke="#4fe3c1" d="M150 150a42 42 0 0 1 0 60"/>
+  <path class="arc a2" stroke="#ff7a45" d="M104 198a24 24 0 0 1 0-36"/>
+  <path class="arc a2" stroke="#ff7a45" d="M136 162a24 24 0 0 1 0 36"/>
+  <circle cx="120" cy="180" r="8" fill="#e8f1f2"/>
+
+  <text x="210" y="150" class="sub">RYDETECH GLOBAL ENTERPRISE</text>
+  <text x="206" y="214" class="word">Rydetech Pulse</text>
+  <text x="210" y="256" class="tag">Polls, quizzes, word clouds, ratings and Q&amp;A.</text>
+  <text x="210" y="286" class="tag">Scan the QR. Answer on any phone. Watch it move in 3D.</text>
+
+  <!-- live bars -->
+  <g transform="translate(850 70) scale(.78 1)">
+    <rect class="b b1" x="0"   y="80"  width="34" height="140" rx="6" fill="#ff7a45"/>
+    <rect class="b b2" x="48"  y="130" width="34" height="90"  rx="6" fill="#4fe3c1"/>
+    <rect class="b b3" x="96"  y="40"  width="34" height="180" rx="6" fill="url(#bar)"/>
+    <rect class="b b4" x="144" y="150" width="34" height="70"  rx="6" fill="#59b8ff"/>
+    <rect class="b b5" x="192" y="110" width="34" height="110" rx="6" fill="#ff5c8a"/>
+    <rect x="-8" y="222" width="242" height="2" fill="#24434f"/>
+  </g>
+
+  <!-- rating meter -->
+  <g>
+    <path d="M1050 290a60 60 0 0 1 24-48" stroke="#ff5c8a" stroke-width="14" fill="none"/>
+    <path d="M1080 237a60 60 0 0 1 36-7" stroke="#ff7a45" stroke-width="14" fill="none"/>
+    <path d="M1124 232a60 60 0 0 1 30 18" stroke="#ffc94d" stroke-width="14" fill="none"/>
+    <path d="M1158 256a60 60 0 0 1 12 34" stroke="#4fe3c1" stroke-width="14" fill="none"/>
+    <g class="needle"><path d="M1107 290 L1110 238 L1113 290 Z" fill="#e8f1f2"/></g>
+    <circle cx="1110" cy="290" r="8" fill="#ff7a45"/>
+  </g>
+
+  <g transform="translate(1032 96)">
+    <rect width="156" height="30" rx="15" fill="#4fe3c1"/>
+    <text x="78" y="20" text-anchor="middle" class="chip">LIVE · 482 913</text>
+  </g>
+</svg>

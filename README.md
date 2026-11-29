@@ -1,10 +1,56 @@
-# Rydetech Pulse
+<p align="center">
+  <img src="docs/media/banner.svg" alt="Rydetech Pulse by RYDETECH GLOBAL ENTERPRISE: polls, quizzes, word clouds, ratings and Q&A" width="100%">
+</p>
 
-Live audience interaction by **RYDETECH GLOBAL ENTERPRISE** ([rydetechglobal.com](https://rydetechglobal.com)): polls, timed quizzes with a leaderboard, word clouds, rating meters and upvoted Q&A, with one-click QR join and Three.js animated results. Built for Gen AI classrooms, workshops and events.
+<p align="center">
+  <a href="https://github.com/kuganryde/Rydetech-Pulse/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/kuganryde/Rydetech-Pulse/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/kuganryde/Rydetech-Pulse/actions/workflows/codeql.yml"><img alt="CodeQL" src="https://github.com/kuganryde/Rydetech-Pulse/actions/workflows/codeql.yml/badge.svg"></a>
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-4fe3c1?style=flat-square&labelColor=0a1418">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-r187-ff7a45?style=flat-square&labelColor=0a1418">
+  <img alt="Realtime" src="https://img.shields.io/badge/Realtime-Supabase-4fe3c1?style=flat-square&labelColor=0a1418">
+  <img alt="No signup" src="https://img.shields.io/badge/participants-no%20signup-ffc94d?style=flat-square&labelColor=0a1418">
+  <img alt="Accessible" src="https://img.shields.io/badge/a11y-keyboard%20%7C%20screen%20reader%20%7C%20reduced%20motion-59b8ff?style=flat-square&labelColor=0a1418">
+</p>
 
-- **Presenters**: create, edit, publish and share in three steps. Start from the Gen AI template or a blank session, press *Publish & share*, show the QR code.
-- **Participants**: scan the QR (or type the 6-digit code), optionally enter a name, and answer. No signup, no app.
-- **Results**: animate live on the presenter screen in 3D (bars, a spring-loaded rating gauge, a floating word cloud) with a text equivalent for screen readers and a 2D fallback without WebGL.
+<p align="center"><b>Turn every Gen AI class into a live conversation.</b><br>
+Build a session in minutes, show the QR code, and watch answers animate in 3D as your audience responds from their phones.<br>
+By <a href="https://rydetechglobal.com">RYDETECH GLOBAL ENTERPRISE</a>.</p>
+
+---
+
+## See it move
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/poll.gif" alt="Poll results rising as 3D bars while answers arrive"><br><sub><b>Poll</b> · 3D bars rise with particle bursts as votes land</sub></td>
+    <td width="50%"><img src="docs/media/quiz.gif" alt="Quiz results with the correct answer revealed and glowing"><br><sub><b>Quiz</b> · timed, scored, answer hidden from phones until you reveal it</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/media/rating.gif" alt="Rating meter needle springing to the average score"><br><sub><b>Rating meter</b> · spring-loaded needle settles on the live average</sub></td>
+    <td><img src="docs/media/wordcloud.gif" alt="Word cloud of answers floating in 3D, popular words growing"><br><sub><b>Word cloud</b> · popular answers grow and drift to the centre</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/media/studio.png" alt="Presenter studio with question list and quiz editor"><br><sub><b>Studio</b> · create, edit, reorder, mark correct answers, then Publish &amp; share</sub></td>
+    <td width="38%"><img src="docs/media/phone.png" alt="Participant phone view voting in a poll with live results"><br><sub><b>Phone</b> · scan, tap, done. No app, no account</sub></td>
+  </tr>
+</table>
+
+## What you get
+
+| | |
+|---|---|
+| 📊 **Poll** | Multiple choice with live 3D bars |
+| 🧠 **Quiz** | Timer, speed bonus scoring, leaderboard, answer reveal |
+| ☁️ **Word cloud** | Up to 3 short answers each, cleaned and de-duplicated |
+| 🎚️ **Rating meter** | 1–5 or 1–10 animated gauge with distribution |
+| 🙋 **Q&amp;A** | Audience asks and upvotes; presenter hides or marks answered |
+| 🔗 **Join** | 6-digit code + QR code + copy link, one tap from a phone camera |
+| 🎨 **Brand** | RYDETECH GLOBAL look in dark and light themes |
+
+**Presenter flow:** Start from the Gen AI template (or blank) → edit → **Publish &amp; share** → **Start presenting**. Keyboard: `←` `→` move, `R` reveal, `Q` big QR.
 
 ## Run it
 
